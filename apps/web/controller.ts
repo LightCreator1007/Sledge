@@ -28,6 +28,7 @@ export type View = {
   busy?: Command['type'] | 'refresh' | 'deleteAccount'
   canOrder?: boolean
   withdrawn?: 'hold' | 'pending' | 'left'
+  exitUnconfirmed?: true
   caseId?: string
   cleanupPending?: true
   error?: Problem
@@ -71,7 +72,8 @@ function allowed(room: RoomVM, letter: View['letter'], action: Command, source?:
     return room.role === 'participant' && room.incoming?.version === action.version &&
       room.incoming.incomingRef === action.incomingRef
   }
-  if (action.type === 'leave') return action.confirm === true && typeof action.untrackedPurchase === 'boolean'
+  if (action.type === 'leave') return room.phase !== 'closed' && room.phase !== 'expired' &&
+    action.confirm === true && typeof action.untrackedPurchase === 'boolean'
   return true
 }
 
@@ -272,6 +274,7 @@ export function createController({ origin, accessToken, render, send = fetch, pr
       checkRoom(status)
       if (status.revision !== before.revision || status.activeVersion !== before.activeVersion ||
           status.phase !== before.phase || status.epoch !== before.epoch ||
+          (command?.type === 'leave' && !allowed(status, undefined, command)) ||
           (status.role === 'participant' && privateLetter(state) && !status.can.includes('open'))) {
         minimum = status.revision
         // Someone else checking in must not erase an in-progress wish. Keep the
@@ -347,6 +350,12 @@ export function createController({ origin, accessToken, render, send = fetch, pr
       } catch (error) {
         guard()
         const code = error instanceof Failure ? error.code : 'RETRY'
+        if (command.type === 'leave' && (code === 'RETRY' || code === 'INVALID')) {
+          // Membership may already be gone. Check the user's own room list before any further action.
+          scope = undefined
+          member = undefined
+          return display({ exitUnconfirmed: true })
+        }
         // A lost reserve may have committed. Never replay it or reopen a private letter.
         if (['STALE', 'LOCKED', 'KEY_REUSED', 'PAUSED', 'INFEASIBLE'].includes(code) ||
             (isProgress(command) && code === 'RETRY')) return await refetch(code)
@@ -357,6 +366,7 @@ export function createController({ origin, accessToken, render, send = fetch, pr
       if (command.type === 'leave') {
         if (result !== 'pending' && result !== 'hold' && result !== 'left') throw new Failure('INVALID')
         scope = undefined
+        member = undefined
         return display({ withdrawn: result })
       }
       if (command.type === 'report') {
