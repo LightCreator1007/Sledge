@@ -300,15 +300,7 @@ main:has(.discover) { width: min(88%, 72rem); margin: clamp(1.5rem,3vw,3rem) aut
 main:has(.discover):focus-visible { outline-color: var(--night); outline-offset: .65rem }
 .collection { display: grid; grid-template-columns: 40% 60%; align-items: center }
 .collection p { margin: .9rem 0 0; max-width: 39ch; text-wrap: pretty }
-.collection .wax {
-  margin: 1rem 0 0;
-  min-height: 48px;
-  border: 0;
-  border-radius: 4px;
-  padding-inline: 1.25rem;
-  background: var(--seal);
-}
-.collection .wax:hover { background: var(--night) }
+.collection .wax { margin: 1rem 0 0 }
 .rail .discover .rail-sign { color: #b82540; padding: 0; border: none; margin: 0; gap: .65rem; justify-content: flex-start; align-items: center }
 .discover .rail-sign::before { content: ''; background: currentColor; width: 1.7rem; height: 2px }
 .mountain-post { display: block; width: 100% }
@@ -373,7 +365,7 @@ main:has(.discover):focus-visible { outline-color: var(--night); outline-offset:
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
-  font: clamp(1.8rem, 2.45vw, 2.35rem)/1.1 var(--display);
+  font: clamp(1.6rem, 2.6vw, 2.35rem)/1.1 var(--display);
   text-wrap: balance;
   text-decoration: none;
   color: #132d59;
@@ -392,14 +384,20 @@ main:has(.discover):focus-visible { outline-color: var(--night); outline-offset:
 .discover summary:hover { text-decoration: underline; text-underline-offset: .15em }
 .poster { width: 100%; max-width: 22rem; height: auto; display: block }
 @media (max-width: 52rem) {
-  .collection { grid-template-columns: 1fr }
-  .mountain-post { width: min(98%, 27rem); margin: .65rem auto 0 }
+  .collection { grid-template-columns: 1fr 1fr }
   .prints { grid-template-columns: 1fr; gap: 2rem }
   .theme-filters { gap: .6rem; padding: .75rem 0 1.6rem }
   .theme-filters > label:first-child { flex-basis: 100% }
   .theme-filters > .dropdown { flex: 1 1 11rem }
   .theme-filters > button { padding-inline: .1rem }
-  .discover .poster { max-width: 30rem; justify-self: center }
+}
+@media (32.5rem <= width <= 52rem) {
+  .rail .discover summary { grid-template-columns: 38% minmax(0, 1fr) auto }
+  .discover .poster { grid-column: auto }
+}
+@media (width < 32.5rem) {
+  .collection { grid-template-columns: 1fr }
+  .collection .mountain-post { width: min(98%, 22rem); margin: .65rem auto 0 }
 }
 @media (max-width: 370px) {
   .theme-filters { column-gap: .5rem }
@@ -449,6 +447,7 @@ main:has(.discover):focus-visible { outline-color: var(--night); outline-offset:
     padding: .75rem 4% 0;
     gap: .25rem;
   }
+  .ticket-office .rail-header { padding-bottom: .75rem }
   .rail-header nav {
     order: 1;
     width: 100%;
@@ -464,6 +463,19 @@ main:has(.discover):focus-visible { outline-color: var(--night); outline-offset:
   }
   .departures { --inset: clamp(.8rem, 10vw - 1.2rem, 1.75rem) }
   .rail-list { min-height: 0; padding-bottom: 1rem }
+}
+
+@media (min-width: 32.5rem) and (max-height: 32rem) {
+  .at-station main { width: min(54%, 32rem); margin-left: 4%; padding-top: .5rem }
+}
+@media (max-height: 32rem), (width < 32.5rem) and (max-height: 40rem) {
+  .at-station .rail-header { padding-block: .25rem; background: var(--night) }
+  .at-station main { padding-bottom: .5rem }
+  .departures { --inset: .75rem }
+  .departures .rail-sign { display: none }
+  .departures h1 { margin-top: 0; font-size: 2.35rem }
+  .rail-list { min-height: 0; padding-bottom: .75rem }
+  .rail-actions { padding-block: .5rem }
 }
 
 .dropdown { width: 100%; min-width: 0 }

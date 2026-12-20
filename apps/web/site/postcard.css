@@ -113,6 +113,7 @@
 }
 .rail .directory :focus-visible { outline: 3px solid #3767ad; outline-offset: 3px }
 .rail .directory .ticket {
+  margin: 0;
   width: 100%;
   display: grid;
   gap: .8rem;
@@ -131,6 +132,7 @@
   letter-spacing: .04em;
 }
 .directory .ticket p { text-wrap: pretty }
+.directory .ticket > p { margin: 0 }
 .directory .ticket summary {
   color: var(--ink);
   display: list-item;

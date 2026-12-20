@@ -104,7 +104,7 @@
     }
     @media (max-width: 370px) {
       .pass-fields .row > &[data-action=secondary] { padding-inline: 1rem }
-      .pass-fields .row > &[data-action=primary], .story .rail-header > &[data-action=primary] {
+      .pass-fields .row > &[data-action=primary], .profile-pass > &[data-action=primary], .story .rail-header > &[data-action=primary] {
         padding-inline: 1.2rem;
         --ridge-height: 1rem;
         --drop: 5px;

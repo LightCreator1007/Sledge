@@ -116,20 +116,20 @@ fieldset fieldset,
 }
 .scene-4::before { background: linear-gradient(90deg, #041b3044, #041b30bd 54%, #041b30e6) }
 .story main:focus-visible { outline-offset: -4px }
-.story .rail-header {
+.story-header {
   gap: 2rem;
   padding: 1rem 7%;
   background: #132d59ed;
   border-bottom: 0;
 }
-.story .wordmark { margin-right: auto }
-.story .rail-header button:last-child {
+.story-header .wordmark { margin-right: auto }
+.story-header button:last-child {
   padding-inline: clamp(.85rem, 2vw, 1.45rem);
   border: 1px solid var(--brass);
   border-radius: 4px;
   color: var(--brass);
 }
-.story .rail-header button:last-child:is(:hover,:focus-visible) {
+.story-header button:last-child:is(:hover,:focus-visible) {
   background: var(--brass);
   color: var(--night);
   text-decoration: none;
@@ -265,7 +265,7 @@ fieldset fieldset,
   padding-bottom: 3rem;
 }
 .ticket-office main {
-  margin: clamp(2rem, 10vh, 6rem) auto 0;
+  margin: clamp(1rem, 5vh, 4rem) auto 0;
   width: min(92%, 34rem);
 }
 .ticket-office [role="status"] { font-weight: bold }
@@ -388,8 +388,8 @@ fieldset fieldset,
   @keyframes gleam { 50% { opacity: .38 } }
 }
 @media (max-width: 48rem) {
-  .story .rail-header { gap: .75rem; padding: .65rem 4%; font-size: .9rem }
-  .story .wordmark { font-size: 1.8rem }
+  .story-header { gap: .75rem; padding: .65rem 4%; font-size: .9rem }
+  .story-header .wordmark { font-size: 1.8rem }
   .rail.story main { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .75rem; padding: 1rem 6% }
   .scene-0 .narration { margin: 0 }
   .narration .rail-sign { font-size: .9rem; margin: 0 }
@@ -397,7 +397,7 @@ fieldset fieldset,
   .narration p:last-child { margin: .6rem 0; font-size: 1rem }
   .story-alps { top: auto; height: 78% }
   .story::before { background: linear-gradient(var(--night) 45%, #071e32b5 82%, var(--night)) }
-  .scene-0::before { background: linear-gradient(var(--night) max(28%, 14rem), transparent 59%, transparent 73%, var(--night) 88%) }
+  .scene-0::before { background: linear-gradient(var(--night) max(28%, 17rem), transparent 61%, transparent 73%, var(--night) 88%) }
   .carriage { width: min(100%, 37svh) }
   .story:not(.scene-4) main { touch-action: pan-y pinch-zoom }
   .playback { padding: .5rem 4% max(.75rem, env(safe-area-inset-bottom)); gap: .6rem }
@@ -410,7 +410,31 @@ fieldset fieldset,
   .scene-0 .story-alps { height: 81% }
   .join-story { padding: .85rem 0; background: #132d59de }
   .join-story p { font-size: 1rem }
-  .scene-0 main { min-height: min(32rem, 66svh) }
+}
+@media (max-width: 23rem) {
+  .story-header { gap: .4rem }
+  .story-header .wordmark { font-size: 1.5rem }
+  .story-header button:last-child { padding-inline: .5rem }
+}
+@media (width < 32.5rem) and (max-height: 40rem) {
+  .rail.story:not(.scene-4) main { padding-block: .5rem; gap: .4rem }
+  .carriage { width: min(100%, 34svh) }
+}
+@media (min-width: 32.5rem) and (max-height: 32rem) {
+  .story:not(.scene-4) .rail-header { padding: .3rem 4% }
+  .rail.story:not(.scene-4) main {
+    grid-template-columns: 58% 1fr;
+    align-content: center;
+    padding: .6rem 5%;
+  }
+  .scene-0 .narration { margin: 0; align-self: center }
+  .narration .rail-sign { display: none }
+  .narration h1 { font-size: clamp(2rem, 5.5vw, 3rem); margin-top: 0 }
+  .narration p:last-child { margin: 0; font-size: 1rem; line-height: 1.4 }
+  .scene-0 .story-alps { height: 100% }
+  .scene-0::before { background: linear-gradient(90deg, #041b30f5, #041b30bd 53%, transparent 78%) }
+  .carriage { width: min(100%, 53svh) }
+  .playback { padding: .25rem 4% max(.25rem, env(safe-area-inset-bottom)) }
 }
 @media (forced-colors: active) {
   .story-alps, .story::before { display: none }

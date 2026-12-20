@@ -233,10 +233,10 @@ export function Create({ desk, follow, template, dirty }: {
             <input name="budget" type="number" inputMode="numeric" min="0" max="100000" required
               aria-describedby="budget-info" defaultValue={template?.sampleTerms.budgetInr ?? 700} {...invalid('budget')}/>
           </label>
+          <p id="budget-info">Per person, including shipping. Choose ₹0 for a no-spend exchange.</p>
           <Dropdown label="Gift type" name="mode" defaultValue={template?.sampleTerms.giftMode}
             options={Object.entries(modes)} onChange={change}/>
         </div>
-        <p id="budget-info">Per person, including shipping. Choose ₹0 for a no-spend exchange.</p>
         <fieldset>
           <legend>Schedule · 6 pm IST</legend>
           <div className="booking-fields">
