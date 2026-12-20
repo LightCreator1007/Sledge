@@ -158,8 +158,8 @@ export function Discover({ draft, joinClub }: { joinClub?: () => void; draft?: (
         <div>
           <p className="rail-sign">Winter collection</p>
           <h1>Discover</h1>
+          <p>Pick a theme and set your own dates.</p>
           {joinClub && <button data-action="primary" className="wax" onClick={joinClub}>Open postcard club</button>}
-          <p>Browse sample exchanges. Pick a theme and set your own dates.</p>
         </div>
         <MountainPost/>
       </div>

@@ -188,7 +188,7 @@ export function Story({ signIn }: { signIn: () => void }) {
   }, [scene, running, done])
   if (themes) return (
     <div className="rail">
-      <header className="rail-header">
+      <header className="rail-header story-header">
         <Wordmark/>
         <button onClick={() => { moveFocus.current = true; browse(false) }}>Back to the station</button>
         <button onClick={signIn}>Sign in</button>
@@ -205,7 +205,7 @@ export function Story({ signIn }: { signIn: () => void }) {
         </g>
         <use href="/station.svg#foothills"/>
       </svg>
-      <header className="rail-header">
+      <header className="rail-header story-header">
         <Wordmark/>
         {!done && <button onClick={() => choose(scenes.length)}>Skip story</button>}
         <button data-action={done ? undefined : 'primary'} onClick={signIn}>Sign in</button>
@@ -250,7 +250,7 @@ export function Story({ signIn }: { signIn: () => void }) {
         ) : (
           <>
             <div className="narration" aria-live={playing ? 'off' : 'polite'}>
-              <p className="rail-sign">The Alpine Express</p>
+              {scene === 0 && <p className="rail-sign">The Alpine Express</p>}
               <h1 key={scene}>{scenes[scene][0]}</h1>
               <p>{scenes[scene][1]}</p>
             </div>

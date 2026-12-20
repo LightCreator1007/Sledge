@@ -96,7 +96,7 @@ export async function stationDetails(session) {
   for (const [w, h] of [[320, 620], [390, 844], [768, 1024], [900, 1366], [1920, 720], [1440, 860]])
     await aligned(p, w, h)
   const join = p.locator('summary').filter({ hasText: 'Join by invitation' })
-  for (const [width, height] of [[320, 620], [1440, 860]]) {
+  for (const [width, height] of [[320, 620], [568, 375], [844, 375], [1440, 860]]) {
     await p.setViewportSize({ width, height })
     const before = await join.boundingBox()
     assert.ok(before.y + before.height <= height, `Join visible at ${width}`)
@@ -174,6 +174,14 @@ export async function stationDetails(session) {
   await hoverPrint('.sorting-office', '.airmail', 'sort-letter')
   await nav(p, 'Create').click()
   await hoverPrint('.post-office', '.post-letter', 'raise-letter')
+  const viewport = p.viewportSize()
+  for (const width of [320, 390, 608, 609, 897]) {
+    await p.setViewportSize({ width, height: 860 })
+    const rows = await p.locator('.booking-fields input[type=date]').evaluateAll(inputs =>
+      new Set(inputs.map(input => input.getBoundingClientRect().top)).size)
+    assert.equal(rows, width <= 608 ? 3 : 1, `Date rows at ${width}`)
+  }
+  await p.setViewportSize(viewport)
   const review = p.getByRole('button', { name: 'Review terms' })
   const sky = () => review.evaluate(node => getComputedStyle(node).backgroundImage)
   await review.hover()
@@ -226,6 +234,13 @@ export async function stationDetails(session) {
   await nav(p, 'Discover').click()
   await hoverPrint('.mountain-post', '.gondola', 'lift')
   const book = p.locator('summary:has(.turning-leaf)').first()
+  for (const width of [390, 608, 768, 832, 833]) {
+    await p.setViewportSize({ width, height: 860 })
+    const title = await book.locator('span').boundingBox()
+    const poster = await book.locator('.poster').boundingBox()
+    assert.ok(Math.abs(title.x - poster.x) < 1 || title.x >= poster.x + poster.width, `Poster alignment at ${width}`)
+  }
+  await p.setViewportSize(viewport)
   await book.press('Enter')
   assert.equal(await animation('.turning-leaf'), 'turn-page')
   await p.emulateMedia({ reducedMotion: 'reduce' })

@@ -9,6 +9,14 @@ export async function choose(page, label, option) {
 // Only use on synthetic browser rehearsals with the release build or loopback pilot.
 export async function evidence(page, name) {
   const original = page.viewportSize()
+  if (await page.locator('.playback').count()) {
+    for (const [width, height] of [[320, 568], [568, 375], [768, 375], [769, 375], [844, 375]]) {
+      await page.setViewportSize({ width, height })
+      await page.evaluate(() => document.fonts.ready)
+      const controls = await page.locator('.playback').boundingBox()
+      assert.ok(controls.y >= 0 && controls.y + controls.height <= height + 1, `${name} controls at ${width}×${height}`)
+    }
+  }
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 860 })
     await page.evaluate(() => document.fonts.ready)
